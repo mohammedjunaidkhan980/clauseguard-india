@@ -46,7 +46,7 @@ Set-Location frontend
 npm.cmd run dev
 ```
 
-Open the local URL Vite prints, usually [http://localhost:5173](http://localhost:5173). Check the backend at [http://localhost:8000/api/health](http://localhost:8000/api/health).
+Open the local URL Vite prints, usually [http://localhost:5173](http://localhost:5173). The frontend uses the [Render backend](https://clauseguard-india-1.onrender.com/docs) by default. To use a local backend, set `VITE_API_BASE_URL=http://localhost:8000` in `frontend/.env.local` and restart Vite. Set the same variable before building if deploying against a different backend.
 
 ## API
 

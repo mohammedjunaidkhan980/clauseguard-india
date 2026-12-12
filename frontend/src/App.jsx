@@ -1,6 +1,8 @@
 import React, { useRef, useState } from "react";
 
-const API_URL = "http://localhost:8000/api";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL?.trim() ||
+  "https://clauseguard-india-1.onrender.com").replace(/\/+$/, "");
+const API_URL = API_BASE_URL + "/api";
 const PRESETS = [
   {
     name: "Mumbai Commercial Lease",
@@ -78,7 +80,7 @@ export default function App() {
       setActivePreset(null);
       setResult(null);
     } catch {
-      setError("Could not reach ClauseGuard to read the PDF. Check that the API is running on localhost:8000.");
+      setError(`Could not reach ${API_BASE_URL} to read the PDF. Try again in a moment.`);
       fileInput.current.value = "";
     } finally {
       setExtracting(false);
@@ -111,7 +113,7 @@ export default function App() {
       }
       setResult(payload);
     } catch {
-      setError("Could not reach ClauseGuard. Check that the API is running on localhost:8000.");
+      setError(`Could not reach ${API_BASE_URL} to scan the document. Try again in a moment.`);
     } finally {
       setLoading(false);
     }
