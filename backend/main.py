@@ -53,10 +53,20 @@ Write one item per line prefixed with "- ". Cite the clause identifier or a shor
 verbatim excerpt and explain the risk. If no clause is flagged, write None stated.
 """
 
-app = FastAPI(title="ClauseGuard India")
+app = FastAPI(title="ClauseGuard India")allowed_origins = [
+    "https://frontend-eqbw.vercel.app",
+    *(
+        origin.strip()
+        for origin in os.getenv("ALLOWED_ORIGINS", "").split(",")
+        if origin.strip()
+    ),
+]
+
 app.add_middleware(
     CORSMiddleware,
+    allow_origins=allowed_origins,
     allow_origin_regex=r"http://(?:localhost|127\.0\.0\.1):[0-9]+",
+    allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
