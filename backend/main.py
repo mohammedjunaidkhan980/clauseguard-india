@@ -53,7 +53,8 @@ Write one item per line prefixed with "- ". Cite the clause identifier or a shor
 verbatim excerpt and explain the risk. If no clause is flagged, write None stated.
 """
 
-app = FastAPI(title="ClauseGuard India")allowed_origins = [
+app = FastAPI(title="ClauseGuard India")
+allowed_origins = [
     "https://frontend-eqbw.vercel.app",
     *(
         origin.strip()
